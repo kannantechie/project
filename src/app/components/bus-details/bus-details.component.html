@@ -1,0 +1,16 @@
+<div class="container mt-4" *ngIf="bus$ | async as bus">
+  <div class="card">
+    <div class="card-header">
+      <h3>{{bus.operatorName}} Details</h3>
+    </div>
+    <div class="card-body">
+      <p><strong>Bus Number:</strong> {{bus.busNumber}}</p>
+      <p><strong>Route:</strong> {{bus.source}} → {{bus.destination}}</p>
+      <p><strong>Departure:</strong> {{bus.departureTime}}</p>
+      <p><strong>Arrival:</strong> {{bus.arrivalTime}}</p>
+      <p><strong>Available Seats:</strong> {{bus.availableSeats}}</p>
+      <p><strong>Price:</strong> ₹{{bus.price}}</p>
+      <button (click)="bookNow()" class="btn btn-primary mt-3">Book Now</button>
+    </div>
+  </div>
+</div>

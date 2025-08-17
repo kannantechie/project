@@ -1,0 +1,18 @@
+<div class="container mt-4">
+  <h2>Available Buses</h2>
+  <div class="list-group mt-3">
+    <a *ngFor="let bus of buses$ | async" 
+       [routerLink]="['/buses', bus.id]"
+       class="list-group-item list-group-item-action">
+      <div class="d-flex justify-content-between">
+        <h5>{{bus.operatorName}} - {{bus.busNumber}}</h5>
+        <span>₹{{bus.price}}</span>
+      </div>
+      <p class="mb-1">
+        {{bus.source}} → {{bus.destination}}<br>
+        {{bus.departureTime}} - {{bus.arrivalTime}}
+      </p>
+      <small>Seats available: {{bus.availableSeats}}/{{bus.totalSeats}}</small>
+    </a>
+  </div>
+</div>
